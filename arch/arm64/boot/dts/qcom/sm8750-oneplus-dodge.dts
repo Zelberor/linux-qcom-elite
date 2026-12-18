@@ -35,7 +35,7 @@
 	qcom,board-id = <0x40008 0>;
 
 	reserved-memory {
-		// When enabled leads the bootlaoder leaves the display enabled
+		// When enabled: bootloader leaves the display enabled
 		// May lead to to iommu page faults
 		splash_memory: splash_region@fc800000 {
 			reg = <0x0 0xfc800000 0x0 0x02b00000>;
@@ -112,15 +112,15 @@
 		#size-cells = <2>;
 		ranges;
 
-		// Use for debugging with the splash_memory: splash_region@fc800000
-		// framebuffer: framebuffer@fc800000 {
-		// 	compatible = "simple-framebuffer";
-		// 	reg = <0x00 0xfc800000 0x00 0x2b00000>;
-		// 	width = <1440>;
-		// 	height = <3168>;
-		// 	stride = <(1440 * 4)>;
-		// 	format = "a8r8g8b8";
-		// };
+		framebuffer: framebuffer@fc800000 {
+			compatible = "simple-framebuffer";
+			memory-region = <&splash_memory>;
+			width = <1440>;
+			height = <3168>;
+			stride = <(1440 * 4)>;
+			format = "a8r8g8b8";
+			display = <&panel>;
+		};
 	};
 
 	clocks {
@@ -1170,7 +1170,7 @@
 
 	status = "okay";
 
-	panel@0 {
+	panel: panel@0 {
 		compatible = "oneplus,dodge-panel";
 		reg = <0>;
 
